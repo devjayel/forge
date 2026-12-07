@@ -1,0 +1,59 @@
+{
+    "name": "forge",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "main": "main.cjs",
+    "homepage": "./",
+    "scripts": {
+        "dev": "concurrently -k -s first --names \"vite,electron\" -c \"blue,magenta\" \"npm run react:dev\" \"wait-on tcp:5173 && npm run electron:dev\"",
+        "react:dev": "vite",
+        "react:build": "vite build",
+        "react:lint": "eslint .",
+        "react:preview": "vite preview",
+        "electron:dev": "electron .",
+        "electron:build": "npm run react:build && electron-builder"
+    },
+    "dependencies": {
+        "koffi": "^3.3.1",
+        "lucide-react": "^1.47.0",
+        "react": "^19.3.0",
+        "react-dom": "^19.3.0"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.39.5",
+        "@tailwindcss/vite": "^4.3.3",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.1.1",
+        "concurrently": "^10.0.5",
+        "electron": "^44.4.3",
+        "electron-builder": "^26.15.3",
+        "eslint": "^9.39.5",
+        "eslint-plugin-react": "^7.37.5",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "eslint-plugin-react-refresh": "^0.5.7",
+        "globals": "^17.12.0",
+        "tailwindcss": "^4.3.3",
+        "vite": "^8.3.0",
+        "wait-on": "^9.1.0"
+    },
+    "description": "Simple Process Memory Scanner",
+    "author": "Forge",
+    "build": {
+        "appId": "com.forge",
+        "productName": "Forge",
+        "files": [
+            "dist/**/*",
+            "main.cjs",
+            "preload.js",
+            "scanner.cjs"
+        ],
+        "asarUnpack": [
+            "node_modules/koffi/**/*"
+        ],
+        "directories": {
+            "output": "release"
+        }
+    }
+}
